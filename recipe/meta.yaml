@@ -6,36 +6,43 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/giturlparse-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: c0fff7c21acc435491b1779566e038757a205c1ffdcb47e4f81ea52ad8c3859a
 
 build:
-  noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 1
+  number: 0
+  skip: true  # [py<38]
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python
     - setuptools >=40.6.0
+    - wheel
     - pip
   run:
-    - python >={{ python_min }}
+    - python
 
 test:
   imports:
     - giturlparse
   commands:
     - pip check
+    - python -c "from importlib.metadata import version; assert(version('{{ name }}')=='{{ version }}')"
+    - pytest --pyargs giturlparse.tests
   requires:
     - pip
-    - python {{ python_min }}
+    - pytest
 
 about:
   home: https://github.com/nephila/giturlparse
   summary: A Git URL parsing module (supports parsing and rewriting)
+  description: A Git URL parsing module (supports parsing and rewriting)
   license: Apache-2.0
   license_file: LICENSE
+  license_family: Apache
+  doc_url: https://github.com/nephila/giturlparse/blob/master/README.rst
+  dev_url: https://github.com/nephila/giturlparse
 
 extra:
   recipe-maintainers:
