@@ -1,5 +1,5 @@
 {% set name = "giturlparse" %}
-{% set version = "0.12.0" %}
+{% set version = "0.15.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: c0fff7c21acc435491b1779566e038757a205c1ffdcb47e4f81ea52ad8c3859a
+  sha256: 9af3f1fd5c4a0cac94ddb283593635005646393ee0debbe330d1bdff8866bf2c
 
 build:
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
